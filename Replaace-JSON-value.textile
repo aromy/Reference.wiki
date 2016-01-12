@@ -8,3 +8,4 @@
 */
 JSON.parse(JSON.stringify(data).replace(data.dob,format_change));
 </code></pre>
+sumber : http://stackoverflow.com/questions/18311481/string-replace-values-recursively-in-json
