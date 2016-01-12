@@ -1,0 +1,29 @@
+<pre><code>
+/* halaman html */
+<input type="text" ng-model="data.phone" numbers-only class="form-control" />
+
+/* controller */
+/* Tambahkan directive */
+routeApp.directive('numbersOnly', function () {
+    return {
+        require: 'ngModel',
+        link: function (scope, element, attr, ngModelCtrl) {
+            function fromUser(text) {
+                if (text) {
+                    var transformedInput = text.replace(/[^0-9]/g, '');
+
+                    if (transformedInput !== text) {
+                        ngModelCtrl.$setViewValue(transformedInput);
+                        ngModelCtrl.$render();
+                    }
+                    return transformedInput;
+                }
+                return undefined;
+            }            
+            ngModelCtrl.$parsers.push(fromUser);
+        }
+    };
+});
+
+sumber : http://stackoverflow.com/questions/14615236/how-do-i-restrict-an-input-to-only-accept-numbers
+</code></pre>
